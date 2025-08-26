@@ -1,5 +1,6 @@
 import base64
 import os
+import time
 from typing import List
 from openai import OpenAI
 
@@ -74,6 +75,9 @@ def inference(frame_paths: List[str], prompt: str, api_key: str = None, model: s
     
     try:
         print("Chiamata all'api...")
+
+        start_time = time.time()
+
         # Effettua la chiamata all'API
         response = client.chat.completions.create(
             model=model,
@@ -85,7 +89,17 @@ def inference(frame_paths: List[str], prompt: str, api_key: str = None, model: s
             ],
             max_tokens=4000
         )
+
+        end_time = time.time()
+        elapsed = end_time - start_time
         
+        # Print del numero di token
+        print("----- MLLM Info -----")
+        print("MLLM: gpt-4o")
+        print(f"Numero di token in input: {response.usage.prompt_tokens}")
+        print(f"Numero di token in output: {response.usage.completion_tokens}")
+        print(f"Tempo di risposta: {elapsed} secondi")
+
         return response.choices[0].message.content
         
     except Exception as e:

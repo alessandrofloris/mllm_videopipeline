@@ -191,9 +191,13 @@ def main():
     sequence_paths = [str(frames_path / frame) for frame in filtered_frames]
     output = mllm.inference(sequence_paths, prompt, api_key)
     
-    # 4) SAVING RESULTS
+    # 4) PRINTING RESULTS
+    print("----- Experiment Data -----")
+    print(f"Video path: {video_path}")
+    print(f"Configuration: {config}")
+    print("----- Inference Output -----")
+    print(output)
 
-    
 
 # Entry point of the script
 if __name__ == "__main__":
